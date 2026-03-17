@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Home — Sajjadineh's Kitchen{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <span class="hero-deco hero-deco-1" aria-hidden="true">&#127834;</span>
+  <span class="hero-deco hero-deco-2" aria-hidden="true">&#129388;</span>
+  <span class="hero-deco hero-deco-3" aria-hidden="true">&#127856;</span>
+  <span class="hero-deco hero-deco-4" aria-hidden="true">&#127847;</span>
+  <span class="hero-deco hero-deco-5" aria-hidden="true">&#129361;</span>
+  <span class="hero-deco hero-deco-6" aria-hidden="true">&#127815;</span>
+
+  <h1 class="fade-up">Sajjadineh's Kitchen</h1>
+  <p class="hero-sub fade-up delay-1">
+    Handpicked dishes, refreshing drinks, and sweet delights 
+    crafted with passion, served with love.
+  </p>
+</section>
+
+{% if dishes %}
+<div class="food-grid">
+  {% for dish in dishes %}
+  <a href="{{ url_for('dish_detail', id = dish.id) }}"
+     class="food-card fade-up delay-{{ loop.index0 % 8 + 1 }}"
+     >
+
+    <div class="card-img-wrap">
+      {% if dish.images | length > 0 %}
+        <img src="{{ url_for('static', filename=dish.images[0].file_path) }}"
+                alt="{{ dish.title }}"
+                loading="lazy">
+      {% endif %}
+
+      <span class="card-pill">{{ dish.category }}</span>
+
+      <div class="card-img-actions">
+        <span class="card-details-btn">Details</span>
+      </div>
+    </div>
+    <div class="card-body-custom">
+      <h3>{{ dish.title }}</h3>
+      <p>{{ dish.description }}</p>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+    <div class="table-pagination">
+      <div class="table-pagination-btns">
+        {% for p in range(1, total_pages+1) %}
+        <a href="{{url_for('home', page=p)}}"
+        class="page-btn {% if p == current_page %} active {% endif %}">
+        {{ p }}
+        {% endfor %}
+        </a>
+      </div>
+    </div>
+  </div>
+
+{% if current_user.is_authenticated %}
+<div class="admin-bar fade-up">
+  <a href="{{ url_for('dish_management') }}" class="admin-link">
+  ➕ Admin Panel
+  </a>
+</div>
+{% endif %}
+
+{% endblock %}

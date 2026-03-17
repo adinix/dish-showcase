@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %} {{dish.title}} {% endblock %}
+
+{% block content %}
+<div class="detail-wrapper">
+
+  <a href="{{ url_for('home') }}" class="detail-back fade-up">
+    ⬅ Back To Menu
+  </a>
+
+  <div class="slideshow fade-up delay-1">
+
+    <input type="radio" name="slide" id="s1" class="slide-radio" checked>
+    <input type="radio" name="slide" id="s2" class="slide-radio">
+    <input type="radio" name="slide" id="s3" class="slide-radio">
+    <input type="radio" name="slide" id="s4" class="slide-radio">
+
+    <div class="slide-viewport">
+      {% for image in images %}
+      <div class="slide s-{{loop.index}}">
+        <div class="slide-placeholder slide-ph-{{loop.index}}">
+          <img src="{{url_for('static', filename=image.file_path)}}">
+        </div>
+      </div>
+      {% endfor %}
+
+      {% for image in images %}
+      {% if not loop.first %}
+      <label for="s{{loop.index - 1}}" class="slide-arrow slide-prev ap-{{loop.index}}" aria-label="Previous">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </label>
+      {% endif %}
+      {% endfor %}
+
+      {% for image in images %}
+      {% if not loop.last %}
+      <label for="s{{loop.index + 1}}" class="slide-arrow slide-next an-{{loop.index}}" aria-label="Next">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </label>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="slide-dots">
+      {% for image in images %}
+      <label for="s{{loop.index}}" class="slide-dot sd-{{loop.index}}" aria-label="Slide {{loop.index}}"></label>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="detail-info fade-up delay-2">
+
+    <div class="detail-top-row">
+      <span class="detail-pill">{{dish.category}}</span>
+      <span class="detail-date">Added {{dish.date}}</span>
+    </div>
+
+    <h1 class="detail-title">{{dish.title}}</h1>
+    <p class="detail-desc">{{dish.description}}</p>
+
+    <div class="detail-footer fade-up delay-4">
+      <a href="{{ url_for('home') }}" class="sk-btn sk-btn-accent">
+        ⬅ Back to Menu
+      </a>
+    </div>
+  </div>
+  {% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Login — Sajjadineh's Kitchen{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+  <div class="login-card fade-up">
+
+    <div class="login-header">
+      <h1>Welcome Back</h1>
+      <p>Sign in to manage your kitchen</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash-list">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form class="login-form" method="POST" action="{{ url_for('login') }}">
+      {{ form.email(placeholder="Enter your email") }}
+      {{ form.password(placeholder="Enter your password") }}
+      {{ form.submit }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

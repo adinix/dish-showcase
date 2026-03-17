@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Admin — Sajjadineh's Kitchen{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+  <div class="welcome-card fade-up">
+    <div class="welcome-icon" aria-hidden="true">&#127859;</div>
+    <h1>Hello, <span>{{ current_user.username }}</span></h1>
+    <p class="welcome-sub">Welcome to your kitchen dashboard</p>
+
+    <div class="admin-actions">
+      <a href="{{ url_for('create_dish') }}" class="action-card">
+        <div class="action-icon action-icon-green">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </div>
+        <h3>Add New Dish</h3>
+        <p>Create a dish with title, category and description</p>
+      </a>
+
+      <a href="{{ url_for('home') }}" class="action-card">
+        <div class="action-icon action-icon-dark">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1" />
+          </svg>
+        </div>
+        <h3>View Kitchen</h3>
+        <p>See your dishes as guests would see them</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="table-section fade-up delay-1">
+    <div class="table-header">
+      <h2>All Dishes</h2>
+
+      <span class="table-count">{{ total_dishes_count }} Dishes</span>
+    </div>
+
+    <table class="dish-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for dish in dishes %}
+        <tr>
+          <td><span class="dish-title">{{dish.title}}</span></td>
+          <td><span class="dish-category-pill">{{dish.category}}</span></td>
+          <td>
+            <a href="{{url_for('update_dish', id = dish.id)}}" class="dish-edit-link">
+              ✎ Edit
+            </a>
+            <form action="{{url_for('delete_dish', id = dish.id)}}" method="POST" style="display: inline-block"> |
+              <button class="a-link dish-edit-link" type="submit">🗑️ Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="table-pagination">
+      <div class="table-pagination-btns">
+        {% for p in range(1, total_pages+1) %}
+        <a href="{{url_for('dish_management', page=p)}}"
+          class="page-btn {% if p == current_page %} active {% endif %}">
+          {{ p }}
+          {% endfor %}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tips-section fade-up delay-2">
+    <div class="tips-title">Quick tips</div>
+    <ul class="tips-list">
+      <li>Click on any dish card on the home page to edit it</li>
+      <li>You can upload multiple images per dish</li>
+      <li>Supported formats: jpg, jpeg, png, webp</li>
+    </ul>
+  </div>
+
+</div>
+{% endblock %}

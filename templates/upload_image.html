@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Upload Images — Sajjadineh's Kitchen{% endblock %}
+
+{% block content %}
+<div class="edit-wrapper">
+
+  <div class="edit-header fade-up">
+    <h1>Upload Photos</h1>
+    <p>Add beautiful photos to showcase your dish</p>
+  </div>
+
+  <div class="edit-card fade-up">
+    <form class="edit-form" method="POST" action="#" enctype="multipart/form-data">
+      {{ image_form.hidden_tag() }}
+
+      <div class="form-group">
+        {{ image_form.images.label }}
+        {{ image_form.images() }}
+      </div>
+
+      {{ image_form.submit() }}
+
+    </form>
+  </div>
+
+</div>
+{% endblock %}
